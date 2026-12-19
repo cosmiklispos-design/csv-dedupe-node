@@ -6,6 +6,8 @@ ENTRY = "// Fastest CSV dedupe in Node: header once, first occurrence kept.\nimp
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 1000 or not ENTRY.endswith("\n"):
+        raise ValueError("entry must be 1-1000 characters ending in a newline")
     out_dir = Path("/output")
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
